@@ -29,12 +29,7 @@ function isBaseline(row) {
 }
 
 function modelLabel(row) {
-  if (row.access === "cli") return "CLI";
   return row.prompt_mode === "append_only" && !isBaseline(row) ? "AO" : "";
-}
-
-function modelLabelTitle(row) {
-  return row.access === "cli" ? "Run through the Claude Code / Codex agent CLI" : "Append-only prompting";
 }
 
 function normalizeId(value) {
@@ -42,7 +37,7 @@ function normalizeId(value) {
 }
 
 async function loadData() {
-  const response = await fetch("data/leaderboard.json?v=20261129-cli");
+  const response = await fetch("data/leaderboard.json?v=20261012-videos-2");
   if (!response.ok) {
     throw new Error(`Failed to load leaderboard data: ${response.status}`);
   }
@@ -184,7 +179,7 @@ function renderLeaderboard() {
         <td class="sticky-col sticky-model">
           <div class="model-name">
             <strong>${row.model}</strong>
-            <span class="mode-tag" title="${modelLabelTitle(row)}">${modelLabel(row)}</span>
+            <span class="mode-tag" title="Append-only prompting">${modelLabel(row)}</span>
           </div>
         </td>
         <td class="sticky-col sticky-think">${isBaseline(row) ? "-" : row.think}</td>
